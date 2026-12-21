@@ -35,19 +35,19 @@ L'application propose également un module dédié aux lois de probabilité ains
 
 Cette interface permet aux utilisateurs de se connecter à leur espace personnel.
 
-![Page de connexion](images/)
+![Page de connexion](images/connc.png)
 
 ### 📝 Page d'inscription
 
 Permet la création d'un nouveau compte utilisateur avec validation des informations.
 
-![Page d'inscription](screenshots/register.png)
+![Page d'inscription](images/insc.png)
 
 ### 🔑 Réinitialisation du mot de passe
 
 Permet à l'utilisateur de demander la réinitialisation de son mot de passe.
 
-![Mot de passe oublié](screenshots/password_reset.png)
+![Mot de passe oublié](images/6.png)
 
 ---
 
@@ -74,13 +74,13 @@ L'utilisateur peut importer des fichiers aux formats :
 - Excel (.xlsx / .xls)
 - JSON
 
-![Importation des données](images/Screenshot%202026-12-21%20163115.png)
+![Importation des données](images/1.png)
 
 ### 📋 Aperçu des données
 
 Affichage des données importées sous forme de tableau avec les noms des colonnes, les lignes et les informations descriptives.
 
-![Aperçu des données](images/Screenshot%202026-12-21%20163147.png)
+![Aperçu des données](images/2.png)
 
 ---
 
@@ -97,7 +97,7 @@ Exemples :
 - `::2` : sélectionner une ligne sur deux.
 - `age >= 30` : filtrer les observations selon une condition.
 
-![Slicing et filtrage](images/Screenshot%202026-12-21%20163202.png)
+![Slicing et filtrage](images/3.png)
 
 ---
 
@@ -117,7 +117,6 @@ StatLab calcule automatiquement plusieurs indicateurs statistiques :
 - Asymétrie (Skewness).
 - Kurtosis.
 
-![Statistiques descriptives](images/Screenshot%202026-12-21%20163202.png)
 
 ---
 
@@ -139,12 +138,6 @@ Les visualisations disponibles sont :
 
 ![Visualisations statistiques](images/Screenshot%202026-12-21%20163202.png)
 
-### 🔥 Matrice de corrélation
-
-Visualisation des relations entre les variables numériques à travers une carte thermique.
-
----
-
 ## 6. Lois de probabilité
 
 ### 📐 Page des lois de probabilité
@@ -164,7 +157,7 @@ Cette section permet d'étudier différentes distributions de probabilités.
 - Loi normale (Gaussienne).
 
 
-![Lois de probabilité](screenshots/lois_probabilite.png)
+![Lois de probabilité](images/4.png)
 
 ### 📊 Calcul des probabilités
 
@@ -175,13 +168,6 @@ L'utilisateur peut sélectionner une loi, saisir ses paramètres et obtenir :
 - La variance.
 - La représentation graphique de la distribution.
 
-![Calcul des probabilités](screenshots/calcul_probabilite.png)
-
-### 🎲 Simulation d'échantillons
-
-Possibilité de générer un échantillon aléatoire à partir d'une loi de probabilité et de l'envoyer vers le module d'analyse statistique.
-
-![Simulation](screenshots/simulation.png)
 
 ---
 
@@ -200,47 +186,10 @@ Fonctionnalités :
 - Filtrer l'historique par outil.
 - Naviguer entre les pages.
 
-![Historique des analyses](screenshots/historique.png)
+![Historique des analyses](images/5.png)
 
 ---
 
-## 8. Administration et tableau de bord
-
-### 👨‍💻 Tableau de bord administrateur
-
-L'administrateur dispose d'un tableau de bord personnalisé permettant de suivre l'utilisation de l'application.
-
-Indicateurs disponibles :
-
-- Nombre total d'utilisateurs.
-- Nombre total de jeux de données.
-- Nombre total d'analyses.
-- Analyses réalisées durant les 7 derniers jours.
-- Nombre d'utilisateurs actifs.
-- Évolution des analyses sur 14 jours.
-- Outils les plus utilisés.
-- Utilisateurs les plus actifs.
-- Répartition des jeux de données par origine.
-
-![Dashboard administrateur](screenshots/dashboard_admin.png)
-
-### 👥 Gestion des utilisateurs
-
-Consultation et administration des comptes utilisateurs.
-
-![Gestion des utilisateurs](screenshots/admin_users.png)
-
-### 🗂️ Gestion des jeux de données
-
-L'administrateur peut consulter les datasets, leurs propriétaires, leurs caractéristiques et leur historique d'utilisation.
-
-![Administration des datasets](screenshots/admin_datasets.png)
-
-### 📤 Exportation des données
-
-Possibilité d'exporter les jeux de données sélectionnés en CSV ou ZIP.
-
-![Exportation](screenshots/export.png)
 
 ---
 
