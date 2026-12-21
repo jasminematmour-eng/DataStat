@@ -1,0 +1,16 @@
+{% extends "analyzer/base.html" %}
+{% block title %}Inscription{% endblock %}
+{% block main_class %}narrow{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1>Créer un compte</h1>
+  <p class="hint" style="margin-bottom:16px">Vos jeux de données et votre historique seront privés : vous seul y avez accès.</p>
+  <form method="post">
+    {% csrf_token %}
+    {% include "analyzer/_form_fields.html" %}
+    <button type="submit">S'inscrire</button>
+  </form>
+  <div class="links"><a href="{% url 'login' %}">Déjà un compte ? Se connecter</a></div>
+</div>
+{% endblock %}

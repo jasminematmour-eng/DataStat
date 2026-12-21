@@ -1,0 +1,43 @@
+{% extends "analyzer/base.html" %}
+{% block title %}Historique{% endblock %}
+
+{% block content %}
+<section>
+  <div class="toolbar">
+    <h2 style="margin:0">Historique de mes analyses <small>{{ page.paginator.count }} entrée(s)</small></h2>
+    <form method="get" class="inline">
+      <label for="tool" style="display:inline;margin-right:6px">Outil</label>
+      <select id="tool" name="tool" style="width:auto" onchange="this.form.submit()">
+        <option value="">Tous</option>
+        {% for value, label in tools %}<option value="{{ value }}" {% if value == tool %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      <noscript><button class="small" type="submit">Filtrer</button></noscript>
+    </form>
+  </div>
+
+  {% if page.object_list %}
+  <div class="scroll" style="margin-top:12px;max-height:none">
+    <table class="list">
+      <thead><tr><th>Date</th><th>Outil</th><th>Jeu de données</th><th>Détails</th></tr></thead>
+      <tbody>
+        {% for a in page.object_list %}
+        <tr>
+          <td class="muted" style="white-space:nowrap">{{ a.created_at|date:"d/m/Y H:i" }}</td>
+          <td><span class="pill">{{ a.get_tool_display }}</span></td>
+          <td>{% if a.dataset_id %}<a href="{% url 'analyzer:dataset' a.dataset_id %}">{{ a.dataset_name }}</a>{% else %}<span class="muted">{{ a.dataset_name|default:"—" }}{% if a.dataset_name %} (supprimé){% endif %}</span>{% endif %}</td>
+          <td class="muted">{{ a.summary }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="pager">
+    {% if page.has_previous %}<a href="?{% if tool %}tool={{ tool }}&amp;{% endif %}page={{ page.previous_page_number }}">← Précédent</a>{% endif %}
+    <span class="muted">Page {{ page.number }} / {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="?{% if tool %}tool={{ tool }}&amp;{% endif %}page={{ page.next_page_number }}">Suivant →</a>{% endif %}
+  </div>
+  {% else %}
+  <p class="hint" style="margin-top:12px">Aucune analyse pour ce filtre.</p>
+  {% endif %}
+</section>
+{% endblock %}

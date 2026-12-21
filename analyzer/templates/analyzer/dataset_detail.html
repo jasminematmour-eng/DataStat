@@ -1,0 +1,155 @@
+{% extends "analyzer/base.html" %}
+{% block title %}{{ dataset.name }}{% endblock %}
+
+{% block content %}
+<section>
+  <div class="toolbar">
+    <div>
+      <h1>{{ dataset.name }}</h1>
+      <span class="muted">{{ dataset.get_source_display }}{% if dataset.original_filename %} · {{ dataset.original_filename }}{% endif %} · {{ total_rows }} ligne(s) × {{ total_cols }} colonne(s)</span>
+    </div>
+    <a class="btn ghost" href="{% url 'analyzer:datasets' %}">← Mes jeux de données</a>
+  </div>
+</section>
+
+<!-- 1. SLICING -->
+<section>
+  <h2>1. Sélection (slicing)
+    <small>{{ sel_rows }} / {{ total_rows }} lignes · {{ sel_cols }} / {{ total_cols }} colonnes</small>
+  </h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="row">
+      <div>
+        <label for="rows">Lignes (slice, comme <code>df.iloc[a:b:c]</code>)</label>
+        <input id="rows" type="text" name="rows" value="{{ slice.rows }}" placeholder="0:10   -5:   ::2">
+      </div>
+      <div>
+        <label for="cols">Colonnes (noms ou slice)</label>
+        <input id="cols" type="text" name="cols" value="{{ slice.cols }}" placeholder="age, taille   ou   0:3">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="filter_col">Filtrer : colonne</label>
+        <select id="filter_col" name="filter_col">
+          <option value="">—</option>
+          {% for c in columns %}<option value="{{ c }}" {% if c == slice.filter_col %}selected{% endif %}>{{ c }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="filter_op">Opérateur</label>
+        <select id="filter_op" name="filter_op">
+          {% for op in filter_ops %}<option value="{{ op }}" {% if op == slice.filter_op %}selected{% endif %}>{{ op }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="filter_val">Valeur</label>
+        <input id="filter_val" type="text" name="filter_val" value="{{ slice.filter_val }}">
+      </div>
+    </div>
+    <p class="hint">Ordre d'application : filtre → lignes → colonnes. Les statistiques et graphiques portent sur la sélection.</p>
+    <div class="actions">
+      <button type="submit" name="action" value="slice">Appliquer</button>
+      <button type="submit" name="action" value="clear_slice" class="ghost">Réinitialiser</button>
+      <button type="submit" name="action" value="download" class="ghost">Télécharger la sélection (CSV)</button>
+    </div>
+  </form>
+
+  <h3 style="margin:18px 0 8px;font-size:14px">Aperçu <span class="muted" style="font-weight:400">(50 premières lignes)</span></h3>
+  <div class="scroll">
+    <table>
+      <thead><tr>{% for c in preview_cols %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in preview_rows %}<tr>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 2. STATISTIQUES -->
+<section>
+  <h2>2. Statistiques descriptives <small>colonnes numériques de la sélection</small></h2>
+  {% if stats %}
+  <div class="scroll">
+    <table class="stats">
+      <thead>
+        <tr>
+          <th>Colonne</th><th>N</th><th>Manq.</th><th>Moyenne</th><th>Médiane</th><th>Mode</th>
+          <th>Écart-type (n−1)</th><th>Écart-type (pop.)</th><th>Variance</th>
+          <th>Min</th><th>Q1</th><th>Q3</th><th>Max</th><th>Étendue</th><th>Asym.</th><th>Kurtosis</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in stats %}
+        <tr>
+          <td>{{ s.colonne }}</td><td>{{ s.n }}</td><td>{{ s.manquantes }}</td>
+          <td>{{ s.moyenne }}</td><td>{{ s.mediane }}</td>
+          <td>{% if s.mode %}{% for m in s.mode %}{{ m }}{% if not forloop.last %} ; {% endif %}{% endfor %}{% else %}aucun{% endif %}</td>
+          <td>{{ s.ecart_type|default_if_none:"—" }}</td><td>{{ s.ecart_type_pop|default_if_none:"—" }}</td>
+          <td>{{ s.variance|default_if_none:"—" }}</td>
+          <td>{{ s.min }}</td><td>{{ s.q1 }}</td><td>{{ s.q3 }}</td><td>{{ s.max }}</td><td>{{ s.etendue }}</td>
+          <td>{{ s.asymetrie|default_if_none:"—" }}</td><td>{{ s.kurtosis|default_if_none:"—" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">« aucun » = toutes les valeurs sont distinctes. Écart-type (n−1) : estimateur d'échantillon ; (pop.) : écart-type de population.</p>
+  {% else %}
+  <p class="hint">Aucune colonne numérique dans la sélection actuelle.</p>
+  {% endif %}
+</section>
+
+<!-- 3. GRAPHIQUES -->
+<section>
+  <h2>3. Visualisation</h2>
+  <form method="post">
+    {% csrf_token %}
+    {# on renvoie la sélection active pour que le graphique la respecte #}
+    <input type="hidden" name="rows" value="{{ active_slice.rows }}">
+    <input type="hidden" name="cols" value="{{ active_slice.cols }}">
+    <input type="hidden" name="filter_col" value="{{ active_slice.filter_col }}">
+    <input type="hidden" name="filter_op" value="{{ active_slice.filter_op }}">
+    <input type="hidden" name="filter_val" value="{{ active_slice.filter_val }}">
+    <div class="row">
+      <div>
+        <label for="kind">Type de graphique</label>
+        <select id="kind" name="kind">
+          {% for key, label in plot_kinds.items %}<option value="{{ key }}" {% if key == plot.kind %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="x">Axe X / catégorie</label>
+        <select id="x" name="x">
+          <option value="">—</option>
+          {% for c in preview_cols %}<option value="{{ c }}" {% if c == plot.x %}selected{% endif %}>{{ c }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="y">Axe Y / valeur</label>
+        <select id="y" name="y">
+          <option value="">—</option>
+          {% for c in preview_cols %}<option value="{{ c }}" {% if c == plot.y %}selected{% endif %}>{{ c }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="hue">Couleur (optionnel)</label>
+        <select id="hue" name="hue">
+          <option value="">—</option>
+          {% for c in preview_cols %}<option value="{{ c }}" {% if c == plot.hue %}selected{% endif %}>{{ c }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="bins">Classes (histogramme)</label>
+        <input id="bins" type="number" name="bins" min="1" max="200" value="{{ plot.bins }}">
+      </div>
+    </div>
+    <p class="hint">Histogramme : X · Courbe : Y (X optionnel) · Nuage : X et Y · Boîte : Y (X optionnel) · Barres : X et Y · Effectifs : X · Heatmap : aucune colonne requise.</p>
+    <div class="actions"><button type="submit" name="action" value="plot">Tracer</button></div>
+  </form>
+  {% if plot_png %}
+  <div class="plot"><img alt="Graphique généré" src="data:image/png;base64,{{ plot_png }}"></div>
+  {% endif %}
+</section>
+{% endblock %}

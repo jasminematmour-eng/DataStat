@@ -1,0 +1,20 @@
+{% extends "analyzer/base.html" %}
+{% block title %}Connexion{% endblock %}
+{% block main_class %}narrow{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1>Connexion</h1>
+  <p class="hint" style="margin-bottom:16px">Connectez-vous pour retrouver vos jeux de données et votre historique.</p>
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% include "analyzer/_form_fields.html" %}
+    <button type="submit">Se connecter</button>
+  </form>
+  <div class="links">
+    <a href="{% url 'password_reset' %}">Mot de passe oublié ?</a>
+    <a href="{% url 'register' %}">Pas encore de compte ? S'inscrire</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}DataStat{% endblock %} · DataStat</title>
+<link rel="stylesheet" href="{% static 'analyzer/style.css' %}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{% url 'analyzer:datasets' %}">DataStat</a>
+  <nav>
+    {% if user.is_authenticated %}
+      <a href="{% url 'analyzer:datasets' %}">Mes jeux de données</a>
+      <a href="{% url 'analyzer:laws' %}">Lois de probabilité</a>
+      <a href="{% url 'analyzer:history' %}">Historique</a>
+      {% if user.is_staff %}<a href="{% url 'admin:index' %}">Administration</a>{% endif %}
+      <span class="who">{{ user.username }}</span>
+      <a href="{% url 'password_change' %}">Mot de passe</a>
+      <form class="inline" method="post" action="{% url 'logout' %}">
+        {% csrf_token %}<button class="link" type="submit">Déconnexion</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Connexion</a>
+      <a href="{% url 'register' %}">Inscription</a>
+    {% endif %}
+  </nav>
+</header>
+
+<main class="{% block main_class %}{% endblock %}">
+  {% for message in messages %}<div class="msg {{ message.tags }}">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

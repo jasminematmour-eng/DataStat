@@ -1,0 +1,90 @@
+{% extends "analyzer/base.html" %}
+{% block title %}Lois de probabilité{% endblock %}
+
+{% block content %}
+<section>
+  <h1>Lois de probabilité</h1>
+  <p class="hint">Choisissez une loi, réglez ses paramètres, puis calculez une probabilité ou simulez un échantillon.</p>
+  <h2 style="margin-top:16px">Lois discrètes</h2>
+  <div class="actions">
+    {% for l in laws %}{% if l.discrete %}<a class="btn small {% if l.key != law.key %}ghost{% endif %}" href="?law={{ l.key }}">{{ l.name }}</a>{% endif %}{% endfor %}
+  </div>
+  <h2 style="margin-top:16px">Lois continues</h2>
+  <div class="actions">
+    {% for l in laws %}{% if not l.discrete %}<a class="btn small {% if l.key != law.key %}ghost{% endif %}" href="?law={{ l.key }}">{{ l.name }}</a>{% endif %}{% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>{{ law.name }} <small>{{ law.notation }}</small></h2>
+  <p>{{ law.description }}<br><code>{{ law.formula }}</code></p>
+
+  <form method="post" action="{% url 'analyzer:laws' %}">
+    {% csrf_token %}
+    <input type="hidden" name="law" value="{{ law.key }}">
+    <div class="row">
+      {% for p, value in fields %}
+      <div>
+        <label for="id_{{ p.name }}">{{ p.label }}</label>
+        <input id="id_{{ p.name }}" type="text" inputmode="decimal" name="{{ p.name }}" value="{{ value }}">
+      </div>
+      {% endfor %}
+    </div>
+    <div class="row">
+      <div>
+        <label for="id_event">Calcul</label>
+        <select id="id_event" name="event">
+          {% for value, label in events.items %}<option value="{{ value }}" {% if value == form.event %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="id_x">Valeur x (ou a)</label>
+        <input id="id_x" type="text" inputmode="decimal" name="x" value="{{ form.x }}">
+      </div>
+      <div>
+        <label for="id_x2">Valeur b (pour a ≤ X ≤ b)</label>
+        <input id="id_x2" type="text" inputmode="decimal" name="x2" value="{{ form.x2 }}">
+      </div>
+    </div>
+    <div class="actions"><button type="submit" name="action" value="calc">Calculer</button></div>
+
+    <h2 style="margin-top:20px">Simuler un échantillon</h2>
+    <div class="row">
+      <div>
+        <label for="id_size">Taille (max. {{ max_sample }})</label>
+        <input id="id_size" type="number" name="size" value="{{ form.size }}" min="1" max="{{ max_sample }}">
+      </div>
+      <div>
+        <label for="id_seed">Graine (optionnel, pour reproduire)</label>
+        <input id="id_seed" type="number" name="seed" value="{{ form.seed }}" min="0">
+      </div>
+    </div>
+    <div class="actions"><button class="ghost" type="submit" name="action" value="simulate">Simuler et analyser</button></div>
+  </form>
+</section>
+
+{% if moments %}
+<section>
+  <h2>Résultats</h2>
+  {% if result %}
+  <div class="msg info"><strong>{{ result_label }} = {{ result }}</strong> (soit {{ result_percent }} %)</div>
+  {% endif %}
+  <p>Espérance E(X) = <strong>{{ moments.esperance }}</strong> · Variance V(X) = <strong>{{ moments.variance }}</strong> · Écart-type = <strong>{{ moments.ecart_type }}</strong></p>
+  <div class="plot"><img src="data:image/png;base64,{{ plot_png }}" alt="Graphiques de la loi {{ law.name }}"></div>
+</section>
+{% endif %}
+
+{% if table %}
+<section>
+  <h2>Table de la loi <small>les valeurs de probabilité quasi nulle sont masquées</small></h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>k</th><th>P(X = k)</th><th>P(X ≤ k)</th></tr></thead>
+      <tbody>
+        {% for r in table %}<tr><td>{{ r.k }}</td><td>{{ r.p }}</td><td>{{ r.F }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

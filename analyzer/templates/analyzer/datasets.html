@@ -1,0 +1,91 @@
+{% extends "analyzer/base.html" %}
+{% block title %}Mes jeux de données{% endblock %}
+
+{% block content %}
+<section>
+  <h2>Ajouter un jeu de données <small>{{ datasets|length }} / {{ max_datasets }}</small></h2>
+  <div class="grid2">
+    <form method="post" action="{% url 'analyzer:dataset_create' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="upload">
+      <div class="field">
+        <label for="up_file">Importer un fichier (CSV, TSV, Excel, JSON)</label>
+        <input id="up_file" type="file" name="file" accept=".csv,.tsv,.txt,.xlsx,.xls,.json">
+        <p class="hint">Séparateur CSV détecté automatiquement. Taille max. 20 Mo.</p>
+      </div>
+      <div class="field">
+        <label for="up_name">Nom (optionnel)</label>
+        <input id="up_name" type="text" name="name" maxlength="120" placeholder="Par défaut : nom du fichier">
+      </div>
+      <button type="submit">Importer</button>
+    </form>
+    <form method="post" action="{% url 'analyzer:dataset_create' %}">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="manual">
+      <div class="field">
+        <label for="values">…ou saisir des nombres</label>
+        <textarea id="values" name="values" placeholder="12, 15.5, 18, 20, 20, 25"></textarea>
+        <p class="hint">Séparés par espaces, virgules, points-virgules ou retours à la ligne.</p>
+      </div>
+      <div class="field">
+        <label for="man_name">Nom (optionnel)</label>
+        <input id="man_name" type="text" name="name" maxlength="120" placeholder="Par défaut : Saisie du …">
+      </div>
+      <button type="submit">Utiliser ces valeurs</button>
+    </form>
+  </div>
+</section>
+
+<section>
+  <h2>Mes jeux de données</h2>
+  {% if datasets %}
+  <div class="scroll">
+    <table class="list">
+      <thead>
+        <tr><th>Nom</th><th>Origine</th><th class="num">Lignes</th><th class="num">Colonnes</th><th class="num">Analyses</th><th>Créé le</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for d in datasets %}
+        <tr>
+          <td><a href="{{ d.get_absolute_url }}"><strong>{{ d.name }}</strong></a>{% if d.original_filename %}<br><span class="muted">{{ d.original_filename }}</span>{% endif %}</td>
+          <td>{{ d.get_source_display }}</td>
+          <td class="num">{{ d.n_rows }}</td>
+          <td class="num">{{ d.n_cols }}</td>
+          <td class="num">{{ d.n_analyses }}</td>
+          <td>{{ d.created_at|date:"d/m/Y H:i" }}</td>
+          <td>
+            <a class="btn small" href="{{ d.get_absolute_url }}">Ouvrir</a>
+            <form class="inline" method="post" action="{% url 'analyzer:dataset_delete' d.pk %}"
+                  onsubmit="return confirm('Supprimer « {{ d.name|escapejs }} » et ses données ?');">
+              {% csrf_token %}<button class="danger small" type="submit">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="hint">Vous n'avez encore aucun jeu de données. Importez un fichier ou saisissez des nombres ci-dessus.</p>
+  {% endif %}
+</section>
+
+<section>
+  <div class="toolbar"><h2 style="margin:0">Dernières analyses</h2><a href="{% url 'analyzer:history' %}">Voir tout l'historique</a></div>
+  {% if recent %}
+  <table class="list" style="margin-top:10px">
+    <tbody>
+      {% for a in recent %}
+      <tr>
+        <td class="muted">{{ a.created_at|date:"d/m/Y H:i" }}</td>
+        <td><span class="pill">{{ a.get_tool_display }}</span></td>
+        <td>{{ a.dataset_name|default:"—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="hint">Rien pour l'instant : vos analyses apparaîtront ici.</p>
+  {% endif %}
+</section>
+{% endblock %}
