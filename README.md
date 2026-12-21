@@ -1,133 +1,402 @@
-# StatLab — analyse statistique avec Django
 
-Application web où chaque utilisateur, avec son propre compte :
+# 📊 StatLab — Application d'analyse statistique avec Django
 
-1. **saisit des nombres** ou **importe** un fichier (CSV, TSV, Excel `.xlsx`/`.xls`, JSON) ;
-2. **sélectionne** lignes et colonnes par *slicing* (`0:10`, `-5:`, `::2`, noms de colonnes) et par filtre (`age >= 30`) ;
-3. obtient les **statistiques** : moyenne, médiane, mode, écart-type (échantillon et population), variance, quartiles, asymétrie, kurtosis… ;
-4. **visualise** : histogramme, courbe, nuage de points, boîte à moustaches, barres, effectifs, heatmap de corrélation ;
-5. retrouve ses **jeux de données** et son **historique** d'analyses, privés.
+**Projet réalisé par : Matmour Yassmine et Haddouche Aya**
 
-Pour l'administrateur : un **admin Django personnalisé** et un **tableau de bord** d'usage.
+## 📌 Présentation du projet
 
-6. étudie les **lois de probabilité** (page « Lois de probabilité », `/laws/`) :
-   discrètes (Bernoulli, binomiale, uniforme discrète, Poisson) et continues (uniforme, normale/gaussienne),
-   avec probabilités, espérance, variance, graphiques, et simulation d'un échantillon analysable.
+StatLab est une application web développée avec Django permettant aux utilisateurs de réaliser des analyses statistiques à partir de données saisies manuellement ou importées depuis différents formats de fichiers.
 
-Stack : Django, pandas, numpy, matplotlib, seaborn, SQLite.
+Chaque utilisateur dispose d'un espace personnel sécurisé pour gérer ses jeux de données, effectuer des analyses statistiques, visualiser les résultats et consulter son historique.
 
-## Installation et lancement (VS Code)
+L'application propose également un module dédié aux lois de probabilité ainsi qu'un tableau de bord d'administration personnalisé.
 
-Dans le terminal, depuis le dossier qui contient `manage.py` :
+---
+
+## 🛠️ Technologies utilisées
+
+- Python
+- Django
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- SQLite
+- HTML / CSS / JavaScript
+- Bootstrap (si utilisé)
+
+---
+
+# 📸 Présentation des interfaces de l'application
+
+## 1. Authentification et gestion des comptes
+
+### 🔐 Page de connexion
+
+Cette interface permet aux utilisateurs de se connecter à leur espace personnel.
+
+![Page de connexion](images/)
+
+### 📝 Page d'inscription
+
+Permet la création d'un nouveau compte utilisateur avec validation des informations.
+
+![Page d'inscription](screenshots/register.png)
+
+### 🔑 Réinitialisation du mot de passe
+
+Permet à l'utilisateur de demander la réinitialisation de son mot de passe.
+
+![Mot de passe oublié](screenshots/password_reset.png)
+
+---
+
+## 2. Mes jeux de données
+
+### 📁 Espace personnel – Mes jeux
+
+Cette page affiche les jeux de données appartenant à l'utilisateur connecté.
+
+Fonctionnalités :
+- Consulter ses jeux de données.
+- Ajouter un nouveau dataset.
+- Consulter les informations de chaque dataset.
+- Accéder aux analyses.
+
+![Mes jeux](images/Screenshot%202026-12-21%20163101.png)
+
+### 📥 Importation des données
+
+L'utilisateur peut importer des fichiers aux formats :
+
+- CSV
+- TSV
+- Excel (.xlsx / .xls)
+- JSON
+
+![Importation des données](images/Screenshot%202026-12-21%20163115.png)
+
+### 📋 Aperçu des données
+
+Affichage des données importées sous forme de tableau avec les noms des colonnes, les lignes et les informations descriptives.
+
+![Aperçu des données](images/Screenshot%202026-12-21%20163147.png)
+
+---
+
+## 3. Sélection et filtrage des données
+
+### 🔎 Slicing et filtrage
+
+Cette fonctionnalité permet de sélectionner des lignes et des colonnes à l'aide de différentes expressions.
+
+Exemples :
+
+- `0:10` : sélectionner les dix premières lignes.
+- `-5:` : sélectionner les cinq dernières lignes.
+- `::2` : sélectionner une ligne sur deux.
+- `age >= 30` : filtrer les observations selon une condition.
+
+![Slicing et filtrage](images/Screenshot%202026-12-21%20163202.png)
+
+---
+
+## 4. Analyse statistique
+
+### 📊 Statistiques descriptives
+
+StatLab calcule automatiquement plusieurs indicateurs statistiques :
+
+- Moyenne.
+- Médiane.
+- Mode.
+- Variance.
+- Écart-type (échantillon et population).
+- Minimum et maximum.
+- Quartiles.
+- Asymétrie (Skewness).
+- Kurtosis.
+
+![Statistiques descriptives](images/Screenshot%202026-12-21%20163202.png)
+
+---
+
+## 5. Visualisation des données
+
+### 📈 Graphiques statistiques
+
+L'application permet de représenter graphiquement les données pour faciliter leur interprétation.
+
+Les visualisations disponibles sont :
+
+- Histogramme.
+- Courbe.
+- Nuage de points.
+- Boîte à moustaches (Boxplot).
+- Diagramme en barres.
+- Graphique des effectifs.
+- Heatmap de corrélation.
+
+![Visualisations statistiques](images/Screenshot%202026-12-21%20163202.png)
+
+### 🔥 Matrice de corrélation
+
+Visualisation des relations entre les variables numériques à travers une carte thermique.
+
+---
+
+## 6. Lois de probabilité
+
+### 📐 Page des lois de probabilité
+
+Accessible via l'adresse `/laws/`.
+
+Cette section permet d'étudier différentes distributions de probabilités.
+
+**Lois discrètes :**
+- Loi de Bernoulli.
+- Loi binomiale.
+- Loi uniforme discrète.
+- Loi de Poisson.
+
+**Lois continues :**
+- Loi uniforme continue.
+- Loi normale (Gaussienne).
+
+
+![Lois de probabilité](screenshots/lois_probabilite.png)
+
+### 📊 Calcul des probabilités
+
+L'utilisateur peut sélectionner une loi, saisir ses paramètres et obtenir :
+
+- Les probabilités.
+- L'espérance mathématique.
+- La variance.
+- La représentation graphique de la distribution.
+
+![Calcul des probabilités](screenshots/calcul_probabilite.png)
+
+### 🎲 Simulation d'échantillons
+
+Possibilité de générer un échantillon aléatoire à partir d'une loi de probabilité et de l'envoyer vers le module d'analyse statistique.
+
+![Simulation](screenshots/simulation.png)
+
+---
+
+## 7. Historique des analyses
+
+### 🕘 Historique personnel
+
+Chaque utilisateur peut retrouver ses analyses précédentes.
+
+Fonctionnalités :
+
+- Consulter les analyses réalisées.
+- Identifier le jeu de données utilisé.
+- Consulter le type d'analyse.
+- Retrouver les paramètres utilisés.
+- Filtrer l'historique par outil.
+- Naviguer entre les pages.
+
+![Historique des analyses](screenshots/historique.png)
+
+---
+
+## 8. Administration et tableau de bord
+
+### 👨‍💻 Tableau de bord administrateur
+
+L'administrateur dispose d'un tableau de bord personnalisé permettant de suivre l'utilisation de l'application.
+
+Indicateurs disponibles :
+
+- Nombre total d'utilisateurs.
+- Nombre total de jeux de données.
+- Nombre total d'analyses.
+- Analyses réalisées durant les 7 derniers jours.
+- Nombre d'utilisateurs actifs.
+- Évolution des analyses sur 14 jours.
+- Outils les plus utilisés.
+- Utilisateurs les plus actifs.
+- Répartition des jeux de données par origine.
+
+![Dashboard administrateur](screenshots/dashboard_admin.png)
+
+### 👥 Gestion des utilisateurs
+
+Consultation et administration des comptes utilisateurs.
+
+![Gestion des utilisateurs](screenshots/admin_users.png)
+
+### 🗂️ Gestion des jeux de données
+
+L'administrateur peut consulter les datasets, leurs propriétaires, leurs caractéristiques et leur historique d'utilisation.
+
+![Administration des datasets](screenshots/admin_datasets.png)
+
+### 📤 Exportation des données
+
+Possibilité d'exporter les jeux de données sélectionnés en CSV ou ZIP.
+
+![Exportation](screenshots/export.png)
+
+---
+
+# ⚙️ Installation et configuration
+
+## 1. Cloner le projet
+
+```bash
+git clone https://github.com/jasminematmour-eng/DataStat.git
+cd DataStat
+```
+
+## 2. Créer un environnement virtuel
+
+```bash
+python -m venv .venv
+```
+
+Activation sous Windows :
+
+```powershell
+.venv\Scripts\activate
+```
+
+## 3. Installer les dépendances
 
 ```bash
 pip install -r requirements.txt
-python manage.py migrate                  # crée la base de données
-python manage.py createsuperuser          # crée VOTRE compte administrateur
+```
+
+## 4. Effectuer les migrations
+
+```bash
+python manage.py migrate
+```
+
+## 5. Créer un compte administrateur
+
+```bash
+python manage.py createsuperuser
+```
+
+## 6. Lancer l'application
+
+```bash
 python manage.py runserver
 ```
 
-(Un environnement virtuel est recommandé : `python -m venv .venv` puis `.venv\Scripts\activate`.)
+---
 
-Puis ouvrir :
+# 🌐 Accès à l'application
 
-| Adresse | Contenu |
+| Page | Adresse |
 |---|---|
-| <http://127.0.0.1:8000/> | Le site (redirige vers la connexion) |
-| <http://127.0.0.1:8000/accounts/register/> | Inscription |
-| <http://127.0.0.1:8000/admin/> | Administration + tableau de bord |
+| Accueil | http://127.0.0.1:8000/ |
+| Inscription | http://127.0.0.1:8000/accounts/register/ |
+| Lois de probabilité | http://127.0.0.1:8000/laws/ |
+| Administration | http://127.0.0.1:8000/admin/ |
 
-### Données de démonstration (facultatif)
+---
 
-```bash
-python manage.py seed_demo
-```
+# 🧪 Tests
 
-Crée les comptes `admin`, `demo`, `alice`, `bob`, des jeux de données et 14 jours d'historique,
-pour voir le tableau de bord rempli. Le mot de passe est **généré aléatoirement et affiché une seule fois**
-dans le terminal (ou choisissez-le avec `--password`).
-
-## Ce qui a été ajouté
-
-### Comptes utilisateurs (`django.contrib.auth`)
-- Inscription (nom d'utilisateur, e-mail unique, mot de passe validé), connexion, déconnexion.
-- **Mot de passe oublié** : l'e-mail de réinitialisation s'affiche **dans le terminal** où tourne `runserver`
-  (backend « console »). Pour de vrais e-mails, configurer SMTP dans `config/settings.py` (`EMAIL_*`).
-- Changement de mot de passe pour un utilisateur connecté.
-
-### Données et historique par utilisateur
-- Toutes les vues sont protégées par `@login_required`.
-- Chaque requête passe par `Dataset.objects.for_user(request.user)` : un utilisateur obtient une **404**
-  sur le jeu de données d'un autre (voir `test_workspace.py::IsolationTests`).
-- Modèles : `Dataset` (jeu), `Column` (description d'une colonne), `Analysis` (une ligne d'historique : outil + paramètres).
-- Page **Historique** (filtrable par outil, paginée) et rappel des 5 dernières analyses.
-- Limite de 25 jeux de données par utilisateur (`MAX_DATASETS_PER_USER`).
-
-### Admin Django personnalisé (`analyzer/admin.py`)
-- **Jeux de données** : `list_display` (nom, propriétaire, origine, lignes, colonnes, nb d'analyses, date),
-  filtres (origine, date, propriétaire), recherche (nom, fichier, utilisateur, e-mail, **noms de colonnes**),
-  navigation par date, **inline des colonnes** (type, valeurs manquantes/distinctes), **aperçu en lecture seule**
-  des 10 premières lignes (HTML échappé).
-- **Actions** :
-  - *Exporter la sélection en CSV (liste des jeux)* ;
-  - *Exporter les données des jeux sélectionnés* (un CSV, ou un ZIP si plusieurs).
-  Les CSV sont prêts pour Excel français (BOM UTF-8, séparateur `;`, virgule décimale) et protégés
-  contre l'**injection de formules** (`=`, `+`, `-`, `@` en début de cellule texte).
-- **Analyses (historique)** : journal en lecture seule, filtres, recherche, export CSV.
-- **Utilisateurs** : admin standard + colonnes « jeux » et « analyses ».
-
-### Tableau de bord d'administration (`analyzer/dashboard.py`)
-Affiché en haut de la page d'accueil de l'admin, uniquement pour qui a la permission de voir l'historique.
-Tout est calculé par des **requêtes d'agrégation SQL** (`COUNT`, `SUM`, `AVG`, `GROUP BY`, `TruncDate`) :
-7 requêtes, quel que soit le volume (vérifié par un test).
-
-- chiffres clés : utilisateurs, jeux de données, analyses, analyses sur 7 jours, utilisateurs actifs ;
-- **analyses par jour** sur 14 jours ;
-- **outils les plus utilisés** ;
-- utilisateurs les plus actifs ; jeux de données par origine.
-
-## Tests
+Pour exécuter les tests du projet :
 
 ```bash
 python manage.py test
 ```
 
-108 tests : calculs, import, slicing, graphiques, comptes, isolation entre utilisateurs, admin, exports, agrégations.
+Le projet comporte 108 tests couvrant notamment :
 
-## Structure
+- Les calculs statistiques.
+- L'importation des fichiers.
+- Le slicing et le filtrage.
+- Les graphiques.
+- L'authentification.
+- L'isolation des données entre utilisateurs.
+- L'administration.
+- Les exportations.
+- Le tableau de bord.
 
-```
-statlab/
+---
+
+# 🔒 Sécurité et confidentialité
+
+StatLab intègre plusieurs mécanismes de sécurité :
+
+- Authentification des utilisateurs.
+- Protection des pages privées.
+- Isolation des jeux de données entre utilisateurs.
+- Contrôle d'accès aux datasets.
+- Validation des mots de passe.
+- Protection contre l'injection de formules lors des exportations CSV.
+
+---
+
+# 📂 Structure du projet
+
+```text
+DataStat/
+│
 ├── manage.py
 ├── requirements.txt
-├── config/                    # réglages, URLs
-└── analyzer/
-    ├── services.py            # import, stats, slicing, graphiques (pandas/numpy, sans Django)
-    ├── distributions.py       # lois discrètes et continues (sans Django)
-    ├── models.py              # Dataset, Column, Analysis
-    ├── views.py, forms.py, urls.py
-    ├── admin.py, admin_site.py, admin_apps.py, dashboard.py, exports.py
-    ├── migrations/
-    ├── management/commands/seed_demo.py
-    ├── static/analyzer/style.css
-    ├── templates/{analyzer,registration,admin}/
-    └── test_*.py, tests.py
+│
+├── config/
+│   ├── settings.py
+│   ├── urls.py
+│   └── ...
+│
+├── analyzer/
+│   ├── services.py
+│   ├── distributions.py
+│   ├── models.py
+│   ├── views.py
+│   ├── forms.py
+│   ├── urls.py
+│   ├── admin.py
+│   ├── dashboard.py
+│   ├── exports.py
+│   ├── migrations/
+│   ├── management/
+│   ├── static/
+│   ├── templates/
+│   └── test_*.py
+│
+└── screenshots/
+    ├── login.png
+    ├── register.png
+    ├── password_reset.png
+    ├── mes_jeux.png
+    ├── importation.png
+    ├── apercu_donnees.png
+    ├── filtrage.png
+    ├── statistiques.png
+    ├── visualisations.png
+    ├── heatmap.png
+    ├── lois_probabilite.png
+    ├── calcul_probabilite.png
+    ├── simulation.png
+    ├── historique.png
+    ├── dashboard_admin.png
+    ├── admin_users.png
+    ├── admin_datasets.png
+    └── export.png
 ```
 
-## Où sont stockées les données ?
+---
 
-Base SQLite et fichiers des jeux de données : dossier `var/` à côté de `manage.py`
-(ou `~/.statlab` si ce dossier n'est pas inscriptible, ce qui arrive sous Windows dans certains dossiers protégés).
-Pour choisir l'emplacement : variable d'environnement `STATLAB_DATA_DIR`.
+# 👩‍💻 Auteurs
 
-## Avant une mise en production
+**Projet réalisé par :**
 
-- Définir `STATLAB_SECRET_KEY` (valeur secrète), `STATLAB_DEBUG=0` et `STATLAB_ALLOWED_HOSTS=votre-domaine.com`.
-- Servir les fichiers statiques (`collectstatic`, WhiteNoise ou nginx) et utiliser un serveur WSGI (gunicorn, waitress).
-- Configurer un vrai backend e-mail (SMTP) pour la réinitialisation des mots de passe.
-- Ajouter une protection contre les tentatives de connexion répétées (par ex. `django-axes`).
-- Planifier la sauvegarde du dossier de données ; remplacer SQLite par PostgreSQL si beaucoup d'utilisateurs simultanés.
+- Matmour Yassmine
+- Haddouche Aya
 
+**Projet académique :** StatLab – Analyse statistique avec Django.
 
+---
 
-<b>Projet realise par : Matmour Yassmine et Haddouche Aya
